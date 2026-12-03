@@ -1,0 +1,40 @@
+{
+  "name": "trinks-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for the Trinks API (agendamento/salão), deployed as a private Cloudflare Worker",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "inspect": "npx @modelcontextprotocol/inspector@latest",
+    "check:spec": "tsx scripts/check-spec.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "agents": "^0.17.4",
+    "jose": "^6.2.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260714.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.110.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "TRINKS_API_KEY": {
+        "description": "API key do Trinks — gerada em **trinks.com › Minha Área › Meu Cadastro**."
+      },
+      "TRINKS_ESTABELECIMENTO_ID": {
+        "description": "ID do estabelecimento (clínica/salão) no Trinks, enviado no header `estabelecimentoId`."
+      },
+      "MCP_SHARED_SECRET": {
+        "description": "Segredo do header `x-mcp-secret` que protege o `/mcp`. Gere com `openssl rand -hex 32`."
+      }
+    }
+  }
+}
